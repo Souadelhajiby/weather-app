@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"> 
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title> weather app </title>
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="icon" href="images/logo.jpeg">
+    </head>
+    <body>    
+        <div class="sea">
+            <div class="search">
+                <input type="text" id="searchinput"  list="citySuggestions" placeholder="entrer le nom le la ville " spellcheck="false" autocomplete="off">
+                <button id="sou" ><img src="images/search - Copy.png" ></button>
+                <datalist id="citySuggestions">
+                </datalist>
+            </div>
+                <div class="weather">
+                    <img src="" class="weather-icon">
+                        <h2 class="ville"> </h2>
+                        <h1 class="temp"> </h1>
+                </div>
+                <div id="cards-container" style="display: flex;justify-content:
+                center ; gap:15px; width: 100%; margin-top: 20px;">
+                </div>
+            </div>
+        <script src="java.js"></script>
+    </body>
+</html>
