@@ -38,7 +38,7 @@ function afficherErreur(message) {
             font-weight:10px;
             font-size: 17px;
             margin-top: 20px;
-            margin-left:150px;
+            margin-left:100px;
             min-height: 20px;
             width: 100%;          
             display: block;       
@@ -54,7 +54,7 @@ function afficherErreur(message) {
     if (message !== "") {
         setTimeout(() => {
             erreurDiv.textContent = "";
-        }, 10000);
+        }, 3000);
     }
 }
 
