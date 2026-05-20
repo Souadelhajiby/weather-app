@@ -13,20 +13,18 @@ async function checkweather(villes) {
         const cartesExistantes = container.querySelectorAll('.carte h3');
         for (let h3 of cartesExistantes) {
             if (h3.textContent.toLowerCase() === data.name.toLowerCase()) {
-                afficherErreur("Cette ville est déjà dans le tableau !");
+                afficherErreur(" Cette ville est déjà dans le tableau !");
                 return;
             }
         }
-
         afficherErreur("");
         ajouternouvellecart(data.name, data.main.temp, data.weather[0].icon);
-
+        sauvegarderVilles(); 
     } catch (error) {
         afficherErreur(" Erreur de connexion. Vérifiez votre internet !");
         console.error("Error fetching data:", error);
     }
 }
-
 
 function afficherErreur(message) {
     let erreurDiv = document.querySelector('#error-message');
@@ -34,18 +32,17 @@ function afficherErreur(message) {
         erreurDiv = document.createElement('div');
         erreurDiv.id = 'error-message';
         erreurDiv.style.cssText = `
-            color: #ff4d4d;
-            font-weight:10px;
-            font-size: 17px;
-            margin-top: 20px;
-            margin-left:100px;
+            color: #660303;
+            font-size: 20px;
+            margin-top: 8px;
+            text-align: center;
             min-height: 20px;
-            width: 100%;          
-            display: block;       
-            clear: both;          
+            transition: opacity 0.3s;
+            width: 100%;
+            display: block;
+            clear: both;
         `;
-
-    const searchWrapper = document.querySelector('#sou').closest('div') 
+        const searchWrapper = document.querySelector('#sou').closest('div')
                            || document.querySelector('#sou').parentNode;
         searchWrapper.insertAdjacentElement('afterend', erreurDiv);
     }
@@ -61,6 +58,20 @@ function afficherErreur(message) {
 const sou = document.querySelector('#sou');
 const searchinput = document.querySelector('#searchinput');
 let carteDragee = null;
+
+
+function sauvegarderVilles() {
+    const cartes = [...document.querySelectorAll('.carte h3')];
+    const villes = cartes.map(h3 => h3.textContent);
+    sessionStorage.setItem('villes', JSON.stringify(villes));
+}
+document.addEventListener('DOMContentLoaded', () => {
+    const sauvegarde = sessionStorage.getItem('villes');
+    if (sauvegarde) {
+        const villes = JSON.parse(sauvegarde);
+        villes.forEach(ville => checkweather(ville));
+    }
+});
 
 function ajouternouvellecart(name, temp, icon) {
     const container = document.querySelector('#cards-container');
@@ -82,9 +93,11 @@ function ajouternouvellecart(name, temp, icon) {
         <p style="font-size: 20px; font-weight: bold;">${Math.round(temp)}°C</p>
     `;
     container.append(carte);
+
     const deleteBtn = carte.querySelector('.delete-btn');
     deleteBtn.addEventListener('click', function() {
         carte.remove();
+        sauvegarderVilles(); 
     });
 
     const activerDragDrop = (carte) => {
@@ -116,6 +129,7 @@ function ajouternouvellecart(name, temp, icon) {
                 } else {
                     container.insertBefore(carteDragee, carte);
                 }
+                sauvegarderVilles(); 
             }
         });
     };
@@ -130,7 +144,7 @@ sou.addEventListener('click', function() {
         checkweather(nomville);
         searchinput.value = "";
     } else {
-        afficherErreur("Tu n'as rien écrit ! Entre le nom d'une ville.");
+        afficherErreur("Tu n'as rien écrit ! Entrer le nom d'une ville.");
     }
 });
 
@@ -141,7 +155,7 @@ searchinput.addEventListener('keydown', function(event) {
             checkweather(nomville);
             searchinput.value = "";
         } else {
-            afficherErreur(" Tu n'as rien écrit ! Entre le nom d'une ville.");
+            afficherErreur(" Tu n'as rien écrit ! Entrer le nom d'une ville.");
             setTimeout(() => {
                 searchinput.placeholder = "Entrer le nom de la ville";
             }, 2000);
